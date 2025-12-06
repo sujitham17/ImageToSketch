@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Artify Web</title>
+    <style>
+        body { font-family: Arial; text-align: center; margin-top: 50px; }
+        img { max-width: 60%; margin-top: 20px; border: 2px solid #333; }
+        input, button { padding: 10px; margin: 10px; font-size: 16px; }
+    </style>
+</head>
+<body>
+    <h1>Artify - Pencil Sketch & Cartoonify</h1>
+    <form method="POST" enctype="multipart/form-data">
+        <input type="file" name="image" required>
+        <br>
+        <button type="submit" name="action" value="Sketchify">Sketchify</button>
+        <button type="submit" name="action" value="Cartoonify">Cartoonify</button>
+    </form>
+
+    {% if result_image %}
+        <h2>Here is your artwork:</h2>
+        <img src="{{ result_image }}" alt="Result">
+    {% endif %}
+</body>
+</html>
